@@ -3,7 +3,7 @@ Contributors: abanob0adel
 Tags: telephone, international, phone, validation, formatting
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,3 +70,6 @@ This plugin connects to the following external service:
 
 = 1.1.1 =
 Removed all externally loaded assets. Please update to avoid remote dependency issues.
+
+= 1.1.2 =
+* Improved design and layout.

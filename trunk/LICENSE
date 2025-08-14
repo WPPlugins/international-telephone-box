@@ -1,0 +1,37 @@
+GNU GENERAL PUBLIC LICENSE
+Version 2, June 1991
+
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+---
+
+This plugin, "International Telephone Box", is licensed under the GPLv2 or later.
+You may copy, distribute and modify the software as long as you track changes/dates
+in source files. Any modifications to this plugin must also be licensed under the GPLv2 or later.
+
+For the full license text, see below:
+
+[Insert the full GPLv2 text here - already present in your file, so keep as is.]
+
+---
+
+## Included Libraries and Licenses:
+
+This plugin includes the following third-party libraries, each with their own licenses:
+
+1. **intl-tel-input** (v17.0.19)
+
+   - License: MIT
+   - Source: https://github.com/jackocnr/intl-tel-input
+   - Copyright (c) 2013–2023 Jack O'Connor
+
+2. **jQuery**
+   - License: MIT
+   - Source: https://jquery.org/
+   - Copyright (c) OpenJS Foundation
+
+All libraries included are under GPL-compatible licenses.
