@@ -7,6 +7,9 @@ function isVisible(el) {
 }
 
 function initializeInternationalTelephoneBox(context = document) {
+  const EXCLUDED_ISO = ["il"];
+  const BLOCKED_DIALS = ["+972"];
+
   const candidates = context.querySelectorAll(
     'input[type="tel"]:not(.iti-initialized)'
   );
@@ -26,6 +29,7 @@ function initializeInternationalTelephoneBox(context = document) {
       utilsScript:
         "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js",
       preferredCountries: ["eg"],
+      excludeCountries: EXCLUDED_ISO,
       formatOnDisplay: true,
       autoPlaceholder: "aggressive",
       dropdownContainer: document.body,
@@ -37,24 +41,34 @@ function initializeInternationalTelephoneBox(context = document) {
       geoIpLookup: function (callback) {
         fetch("https://ipapi.co/json")
           .then((res) => res.json())
-          .then((data) => callback(data.country_code))
+          .then((data) => {
+            let code = (data.country_code || "").toLowerCase();
+            if (EXCLUDED_ISO.includes(code)) code = "eg";
+            callback(code);
+          })
           .catch(() => callback("eg"));
       },
     });
 
+    function isBlockedNumber(num) {
+      return BLOCKED_DIALS.some((d) => num.startsWith(d));
+    }
+
     phoneInput.addEventListener("blur", function () {
-      if (!iti.isValidNumber()) {
+      const full = iti.getNumber();
+      if (!iti.isValidNumber() || isBlockedNumber(full)) {
         phoneInput.classList.add("error");
       } else {
         phoneInput.classList.remove("error");
-        phoneInput.value = iti.getNumber();
+        phoneInput.value = full;
       }
     });
 
     const form = phoneInput.closest("form");
     if (form) {
       form.addEventListener("submit", function (e) {
-        if (!iti.isValidNumber()) {
+        const full = iti.getNumber();
+        if (!iti.isValidNumber() || isBlockedNumber(full)) {
           e.preventDefault();
           phoneInput.classList.add("error");
         }

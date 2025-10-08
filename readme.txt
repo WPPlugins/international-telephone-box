@@ -3,7 +3,7 @@ Contributors: abanob0adel
 Tags: telephone, international, phone, validation, formatting
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,3 +77,5 @@ Removed all externally loaded assets. Please update to avoid remote dependency i
 * Fix global issuse.
 = 1.1.4 =
 * Fix showing popups.
+= 1.1.5 =
+* Remove Israel from countries.
