@@ -1,7 +1,16 @@
+function isVisible(el) {
+  if (!el) return false;
+  const r = el.getClientRects();
+  if (!r || r.length === 0) return false;
+  const s = window.getComputedStyle(el);
+  return s.display !== "none" && s.visibility !== "hidden" && s.opacity !== "0";
+}
+
 function initializeInternationalTelephoneBox(context = document) {
-  const phoneInputs = context.querySelectorAll(
+  const candidates = context.querySelectorAll(
     'input[type="tel"]:not(.iti-initialized)'
   );
+  const phoneInputs = Array.from(candidates).filter(isVisible);
 
   phoneInputs.forEach(function (phoneInput) {
     phoneInput.classList.add("iti-initialized");
@@ -54,26 +63,47 @@ function initializeInternationalTelephoneBox(context = document) {
   });
 }
 
+function initInVisiblePopups() {
+  const containers = document.querySelectorAll(
+    ".elementor-popup-modal, .dialog-widget"
+  );
+  containers.forEach((c) => {
+    if (isVisible(c)) initializeInternationalTelephoneBox(c);
+  });
+}
+
+function initializeInsideIframes() {
+  document.querySelectorAll("iframe").forEach((iframe) => {
+    try {
+      const d = iframe.contentDocument || iframe.contentWindow.document;
+      if (!d) return;
+      const hasTel = d.querySelector('input[type="tel"]:not(.iti-initialized)');
+      if (hasTel) initializeInternationalTelephoneBox(d);
+    } catch (e) {}
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   initializeInternationalTelephoneBox();
+  initializeInsideIframes();
 
-  const observer = new MutationObserver((mutations) => {
-    for (const mutation of mutations) {
-      mutation.addedNodes.forEach((node) => {
-        if (node.nodeType === 1) {
-          if (
-            node.matches?.('input[type="tel"]') ||
-            node.querySelector?.('input[type="tel"]')
-          ) {
-            initializeInternationalTelephoneBox(node);
-          }
-        }
-      });
-    }
+  const observer = new MutationObserver(() => {
+    initializeInternationalTelephoneBox();
+    initInVisiblePopups();
+    initializeInsideIframes();
   });
 
   observer.observe(document.body, {
     childList: true,
     subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "class", "aria-hidden"],
   });
+});
+
+jQuery(document).on("elementor/popup/show", function () {
+  setTimeout(() => {
+    initInVisiblePopups();
+    initializeInsideIframes();
+  }, 400);
 });

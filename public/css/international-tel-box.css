@@ -4,7 +4,11 @@
   width: 100%;
   max-width: 300px;
 }
-
+.iti--container,
+.iti .iti__country-list {
+  position: absolute;
+  z-index: 2147483647 !important;
+}
 .itb-phone-input {
   width: 100%;
   padding: 8px 12px;
