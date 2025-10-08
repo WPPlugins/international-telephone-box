@@ -1,7 +1,11 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const phoneInputs = document.querySelectorAll('input[type="tel"]');
+function initializeInternationalTelephoneBox(context = document) {
+  const phoneInputs = context.querySelectorAll(
+    'input[type="tel"]:not(.iti-initialized)'
+  );
 
   phoneInputs.forEach(function (phoneInput) {
+    phoneInput.classList.add("iti-initialized");
+
     const wrapper = document.createElement("div");
     wrapper.className = "phone-input-wrapper";
     phoneInput.parentNode.insertBefore(wrapper, phoneInput);
@@ -25,11 +29,10 @@ document.addEventListener("DOMContentLoaded", function () {
         fetch("https://ipapi.co/json")
           .then((res) => res.json())
           .then((data) => callback(data.country_code))
-          .catch(() => callback("eg")); // Fallback to Egypt if geolocation fails
+          .catch(() => callback("eg"));
       },
     });
 
-    // Handle validation
     phoneInput.addEventListener("blur", function () {
       if (!iti.isValidNumber()) {
         phoneInput.classList.add("error");
@@ -39,7 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    // Form submission handling
     const form = phoneInput.closest("form");
     if (form) {
       form.addEventListener("submit", function (e) {
@@ -49,5 +51,29 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
     }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  initializeInternationalTelephoneBox();
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      mutation.addedNodes.forEach((node) => {
+        if (node.nodeType === 1) {
+          if (
+            node.matches?.('input[type="tel"]') ||
+            node.querySelector?.('input[type="tel"]')
+          ) {
+            initializeInternationalTelephoneBox(node);
+          }
+        }
+      });
+    }
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
   });
 });
